@@ -28,13 +28,13 @@
 }
 
 a {
-  --ifm-link-color: #00aaff;
-  --ifm-link-hover-color: #0077cc;
-  --ifm-link-decoration: underline;
+	--ifm-link-color: #0099ee;
+	--ifm-link-hover-color: #0066bb;
+	--ifm-link-decoration: underline;
 }
 
 a[class] {
-  --ifm-link-color: inherit;
-  --ifm-link-hover-color: inherit;
-  --ifm-link-decoration: none;
+	--ifm-link-color: #0099ee;
+	--ifm-link-hover-color: #0066bb;
+	--ifm-link-decoration: none;
 }
