@@ -6,6 +6,46 @@ sidebar_position: 3
 
 ここでは、PaLASOLUが提供するEditor拡張機能の使用や、設定を行うことができます。
 
+# Project/Sceneに直接変更を加える機能
+
+Extensionsをクリックした瞬間に、ProjectへのImport、もしくはSceneへの変更を行うツール類です。
+
+## Import PaLASOLU Particle Pack
+
+PaLASOLU Particle PackをImportします。
+
+`Assets/PaLASOLU/Particles`内に、様々なパーティクルのフォルダが追加されます。
+
+PaLASOLUはzlibライセンスで頒布されているので、当然このパーティクルも再配布可能です！(テクスチャは自作のほか、CC0のものを同梱させていただいております。)
+
+## PaLASOLU Avatar Menu (World Fixed)
+
+PaLASOLUがVRChatのアバターに追加する、Expression Menuを生成するためのPrefabをSceneに追加します。
+
+ParticleLiveSetupの"高度な設定"内にある、"Advanced Setup"で出現するPrefabと同一のものです。
+
+"ライブ再生"ボタンでON/OFFされるオブジェクトは、`PaLASOLU_AvatarMenu/WorldFixed/ParticleLive`です。
+
+## PaLASOLU Prefab
+
+[ParticleLive Setup](SetupOptimization)で生成されるPrefabをSceneに追加します。
+
+Playable DirectorにTimelineが存在しないので注意してください。
+
+## PostProcessing Quick Setup
+
+Scene上にPost-Processが存在しない場合、Post-Processを設定します。LayerはWaterになります。
+
+制約
+
+- Scene上にCameraがない場合、追加します。
+- Scene上に既に設定済みのPost-Process Volumeがある場合、何もしません。そのため、2つ以上のPPSをこの機能でScene上に配置することはできません。
+- Post-Process Profileの保存先は、
+	- Scene上にLow-effort Uploaderが1つだけある場合、Low-effort Uploaderに設定されたTimelineファイルの保存場所になります。
+	- そうでない場合、`Assets/ParticleLive/PPS`以下になります。
+
+なお、**Post-ProcessはVRChatのアバターに含めることができません**。
+
 ## BPM to Second Frame Calculator
 ![BPM to Second Frame Calculator](../img/BPMtoSecondFrameCalculator.png)
 
@@ -16,6 +56,9 @@ sidebar_position: 3
 - Secondは、Particle SystemのDuration、Start Lifetime、Burst Timeなどで使用します。
 - 1/Secondは、Particle SystemのRate Over Timeなどで使用します。
 - FrameはTimeline上で使用します。
+
+# 便利機能
+様々な便利機能です。
 
 ## Img 2 Mat / Mat 2 Variant (by anatawa12)
 
@@ -54,6 +97,25 @@ MaterialSeparaterを適用したPrefabであれば、配布や共有をした際
 
 > Unity的に説明するなら、「GUIDが同じアセットは、インポート時に上書きされる。そのため、GUIDの異なる、同じデータのアセットを参照するように変更する。」というものです。このツールは、このアセットがPrefab内のMaterialであるとき専門です。
 
+
+# お楽しみ
+
+お楽しみです。パーティクルライブの作成などには一切役に立ちませんが、楽しい気持ちになれるかもしれません。
+
+## Keyframe Counter
+![Keyframe Counter](../img/KeyframeCounter.png)
+
+キーフレーム数を計測することができます。
+
+Animation Clip、もしくはTimelineのファイルを設定して、「キーフレーム数を数える！」ボタンを押すと、キーフレーム数とコメントが表示されます。
+
+Timelineを設定した場合、Timeline内に存在するAnimation Clipのキーフレーム数はカウントされません。(ループやイーズイン/アウト、途中まで再生されているClipに対してのよい算出方法が思いつきませんでした。)
+
+なお、本Extensionsは製作者である[来夢]()氏より、特別に許可をいただきPaLASOLUに移植しております。(移植に伴い、Timelineファイルへの対応を追加で行いました。)
+
+# 設定
+
+Unityの動作を変更するための設定です。
 
 ## Fix rotation for "Create Particle System"
 
